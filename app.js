@@ -194,8 +194,14 @@ function np(){
 function pick(){
  const N=parseInt(en($('[data-cnt]').value),10);
  if(!(N>0))return toast('কতজনকে ফোন দিতে হবে তার সংখ্যা লিখুন');
- const a=nf();if(N>a.length)toast(`তালিকায় মাত্র ${bn(a.length)} জন আছে`);
- S.np.sel=new Set(a.slice(0,N).map(x=>x.key));nl();
+ const a=nf(),G={};
+ a.forEach(x=>{const u=x.union||'অনির্ধারিত';(G[u]=G[u]||[]).push(x)});
+ const names=Object.keys(G).sort((p,q)=>p.localeCompare(q,'bn')),sel=[],cnt={};
+ // প্রতি রাউন্ডে প্রতিটি ইউনিয়ন থেকে একজন করে নেওয়া হয় — ফলে সংখ্যা সমানভাবে ভাগ হয়
+ for(let r=0;sel.length<N&&names.some(n=>G[n].length>r);r++)
+  for(const n of names){if(sel.length>=N)break;const x=G[n][r];if(x){sel.push(x.key);cnt[n]=(cnt[n]||0)+1}}
+ S.np.sel=new Set(sel);nl();
+ toast((N>a.length?`তালিকায় মাত্র ${bn(a.length)} জন আছে। `:'')+names.filter(n=>cnt[n]).map(n=>`${n}: ${bn(cnt[n])}`).join(' · '));
 }
 function savep(){
  const n=$('[data-pn]').value.trim();
