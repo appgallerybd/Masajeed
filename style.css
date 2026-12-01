@@ -89,3 +89,24 @@ select{height:44px;border-radius:14px;border:1px solid #e2e8f0;background:#fff;p
 #toast{position:fixed;left:50%;bottom:calc(100px + var(--sb));transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:11px 18px;border-radius:14px;z-index:70;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center;font-size:14px}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:700px){.list{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,1fr)}.st:last-child{grid-column:auto}.fl{grid-template-columns:2fr 1fr}#modal{align-items:center}.sheet{border-radius:26px}}
+
+/* ---- Programmes & Settings ---- */
+.tk{height:12px;border-radius:8px;background:#e2e8f0;overflow:hidden}
+.tk i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#10b981,#0f766e);transition:width .5s}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ph h2{flex:1;font-size:18px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph .ib.sm{background:#fff;box-shadow:0 2px 8px #0f172a14}
+.card[data-op]{cursor:pointer}
+.card[data-op] .ib.sm{background:#fff}
+.tin{width:100%;height:46px;border-radius:14px;border:1px solid #e2e8f0;padding:0 14px;background:#fff;outline:0;margin-bottom:10px}
+.tin:focus,.sr:focus-within{border-color:#0f766e}
+.nrow{display:flex;gap:8px;align-items:flex-start}
+.sheet .nrow .btn{margin:0;width:auto;flex:none;height:46px;padding:0 18px}
+.lnk{border:0;background:none;color:#0f766e;font-weight:600;margin-left:8px;cursor:pointer}
+.npl{display:grid;gap:8px;max-height:36vh;overflow:auto;padding-bottom:6px}
+.nr{display:flex;gap:12px;align-items:center;background:var(--bg2);border-radius:14px;padding:10px 12px;border-left:4px solid var(--c1);cursor:pointer}
+.nr small{display:block;color:var(--mu);font-size:12.5px}
+.srow{width:100%;display:flex;gap:14px;align-items:center;text-align:left;border:1px solid #e2e8f0;background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;color:#0f766e}
+.srow b{display:block;color:var(--tx)}.srow small{color:var(--mu)}
+.srow.dng{color:#dc2626;border-color:#fecaca;background:#fef2f2}
+.sheet .sr{margin-bottom:0}
