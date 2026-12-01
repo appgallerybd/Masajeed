@@ -172,20 +172,20 @@ function settings(){
  $('#modal').classList.add('open');
 }
 // new programme
-function nf(){const n=S.np,q=en(n.q).toLowerCase().trim();return S.data.filter(x=>(!n.u||x.union===n.u)&&(n.x==='all'||x.role===n.x)&&(!q||x._s.includes(q)))}
+function nf(){const n=S.np,q=en(n.q).toLowerCase().trim();return S.data.filter(x=>(!n.u.size||n.u.has(x.union))&&(n.x==='all'||x.role===n.x)&&(!q||x._s.includes(q)))}
 function nc(){$('#nsel').textContent=`নির্বাচিত ${bn(S.np.sel.size)} জন · তালিকায় ${bn(nf().length)} জন`}
 function nl(){
  const a=nf();nc();
  $('#npl').innerHTML=a.slice(0,150).map(x=>`<label class="nr r-${x.role}"><input type="checkbox" class="ck" data-s="${esc(x.key)}" ${S.np.sel.has(x.key)?'checked':''}><div><b>${esc(x.name)}</b><small>${esc(x.inst)} · ${esc(x.union)}</small></div></label>`).join('')+(a.length>150?'<div class="cnt">আরও দেখতে সার্চ/ফিল্টার ব্যবহার করুন</div>':'');
 }
 function np(){
- S.np={q:'',u:'',x:'imam',sel:new Set()};
- const us=[...new Set(S.data.map(x=>x.union).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'bn'));
+ S.np={q:'',u:new Set(),x:'imam',sel:new Set()};
+ const us=[...new Set(S.data.map(x=>x.union).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'bn'));S.np.us=us;
  $('#modal').innerHTML=`<div class="sheet r-u"><div class="sh"><div><h3>নতুন প্রোগ্রাম</h3><span>কাদের ফোন দিতে হবে নির্ধারণ করুন</span></div><button class="ib" data-close aria-label="বন্ধ">${ic('x',20)}</button></div>
  <div class="ds"><input class="tin" data-pn placeholder="প্রোগ্রামের নাম" maxlength="80">
  <div class="nrow"><input class="tin" type="number" inputmode="numeric" min="1" data-cnt placeholder="কতজনকে ফোন দিতে হবে?"><button class="btn" data-pick>নির্ধারণ</button></div>
  <div class="sr">${ic('search',18)}<input data-nq type="search" placeholder="মসজিদ, নাম, মোবাইল বা এনআইডি"></div>
- <select data-nu style="margin-top:8px"><option value="">সব ইউনিয়ন/পৌরসভা</option>${us.map(u=>`<option>${esc(u)}</option>`).join('')}</select>
+ <div class="chips wrap" id="nun" style="margin-top:8px"><button data-nu="all" class="on">সব ইউনিয়ন</button>${us.map((u,i)=>`<button data-nu="${i}">${esc(u)}</button>`).join('')}</div>
  <div class="chips" id="nchips">${[['all','সব'],['imam','ইমাম'],['muazzin','মুয়াজ্জিন'],['khadem','খাদেম']].map(c=>`<button data-nx="${c[0]}" class="${c[0]==='imam'?'on':''}">${c[1]}</button>`).join('')}</div>
  <div class="cnt"><span id="nsel"></span> <button class="lnk" data-sa>ফিল্টারকৃত সব</button> <button class="lnk" data-sn>বাতিল</button></div>
  <div class="npl" id="npl"></div></div><button class="btn" data-save>${ic('plus',18)} প্রোগ্রাম তৈরি করুন</button></div>`;
@@ -242,6 +242,7 @@ document.addEventListener('click',e=>{
  if(b=g('[data-dp]'))return dprog(b.dataset.dp);
  if(b=g('[data-op]'))return oprog(b.dataset.op);
  if(b=g('[data-nx]')){S.np.x=b.dataset.nx;$$('#nchips button').forEach(c=>c.classList.toggle('on',c===b));return nl()}
+ if(b=g('[data-nu]')){const v=b.dataset.nu,u=S.np.u,N=S.np.us;v==='all'?u.clear():(u.has(N[v])?u.delete(N[v]):u.add(N[v]));$$('#nun button').forEach(c=>{const k=c.dataset.nu;c.classList.toggle('on',k==='all'?!u.size:u.has(N[k]))});return nl()}
  if(g('[data-pick]'))return pick();
  if(g('[data-sa]')){nf().forEach(x=>S.np.sel.add(x.key));return nl()}
  if(g('[data-sn]')){S.np.sel.clear();return nl()}
@@ -250,8 +251,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.matches('[data-nq]')){S.np.q=e.target.value;nl()}});
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.matches('[data-nu]')){S.np.u=t.value;nl()}
- else if(t.matches('[data-s]')){t.checked?S.np.sel.add(t.dataset.s):S.np.sel.delete(t.dataset.s);nc()}
+ if(t.matches('[data-s]')){t.checked?S.np.sel.add(t.dataset.s):S.np.sel.delete(t.dataset.s);nc()}
 });
 // ---------- Upload ----------
 function upload(file){
